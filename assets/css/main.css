@@ -2,16 +2,8 @@
    GLOBAL STYLES — Alexis Portfolio
    ============================================ */
 
-/* ---------- Base ---------- */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'DM Sans', sans-serif;
@@ -19,25 +11,110 @@ body {
   color: #e2e8f0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  cursor: none;
 }
 
-/* ---------- Custom Scrollbar ---------- */
-::-webkit-scrollbar {
+a, button, [role="button"] { cursor: none; }
+
+/* ---------- Curseur viseur / crosshair ---------- */
+#cursor-cross {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s ease, height 0.15s ease, opacity 0.15s ease;
+}
+
+/* Lignes horizontale et verticale */
+#cursor-cross::before,
+#cursor-cross::after {
+  content: '';
+  position: absolute;
+  background: #00d9ff;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 6px rgba(0, 217, 255, 0.7);
+}
+
+/* Ligne horizontale */
+#cursor-cross::before {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+/* Ligne verticale */
+#cursor-cross::after {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+/* Point central */
+#cursor-cross .cursor-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #00d9ff;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(0, 217, 255, 1);
+  transition: all 0.15s ease;
+}
+
+/* Coins du viseur */
+#cursor-cross .corner {
+  position: absolute;
   width: 6px;
+  height: 6px;
+  border-color: #00d9ff;
+  border-style: solid;
+  transition: all 0.15s ease;
+  opacity: 0.7;
+}
+#cursor-cross .corner.tl { top: 0;  left: 0;  border-width: 1px 0 0 1px; }
+#cursor-cross .corner.tr { top: 0;  right: 0; border-width: 1px 1px 0 0; }
+#cursor-cross .corner.bl { bottom: 0; left: 0;  border-width: 0 0 1px 1px; }
+#cursor-cross .corner.br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* Hover : s'agrandit */
+#cursor-cross.cross-hover {
+  width: 42px;
+  height: 42px;
+}
+#cursor-cross.cross-hover::before,
+#cursor-cross.cross-hover::after {
+  background: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.9);
+}
+#cursor-cross.cross-hover .cursor-dot {
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 12px rgba(0, 217, 255, 1);
 }
 
-::-webkit-scrollbar-track {
-  background: #07090f;
+/* Click : rétrécit */
+#cursor-cross.cross-click {
+  width: 18px;
+  height: 18px;
+}
+#cursor-cross.cross-click .cursor-dot {
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 16px rgba(0, 217, 255, 1), 0 0 30px rgba(0, 217, 255, 0.5);
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 217, 255, 0.3);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 217, 255, 0.6);
-}
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #07090f; }
+::-webkit-scrollbar-thumb { background: rgba(0, 217, 255, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.55); }
 
 /* ---------- Grid Background ---------- */
 .bg-grid {
@@ -47,61 +124,27 @@ body {
   background-size: 40px 40px;
 }
 
-/* ---------- Noise overlay ---------- */
-.bg-noise::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-}
-
-/* ---------- Glow effects ---------- */
-.glow-text {
-  text-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
-}
-
+/* ---------- Glow ---------- */
 .glow-border {
-  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.25), 0 0 20px rgba(0, 217, 255, 0.08);
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.18), 0 0 20px rgba(0, 217, 255, 0.06);
+  transition: box-shadow 0.3s ease;
 }
-
 .glow-border:hover {
-  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.5), 0 0 30px rgba(0, 217, 255, 0.15);
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.45), 0 0 28px rgba(0, 217, 255, 0.13);
 }
 
-/* ---------- Section transitions ---------- */
+/* ---------- Scroll animation ---------- */
 .section-fade {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-
 .section-fade.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* ---------- Scan line animation ---------- */
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-.scan-line {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(transparent, rgba(0, 217, 255, 0.06), transparent);
-  animation: scan 8s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ---------- Gradient accents ---------- */
+/* ---------- Accent ---------- */
 .accent-gradient {
   background: linear-gradient(135deg, #00d9ff, #7c3aed);
   -webkit-background-clip: text;
@@ -112,4 +155,31 @@ body {
 .accent-line {
   height: 2px;
   background: linear-gradient(90deg, #00d9ff, transparent);
+}
+
+/* ---------- Tag ---------- */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(0, 217, 255, 0.85);
+  background: rgba(0, 217, 255, 0.07);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* ---------- Scan line ---------- */
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scan-line {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(transparent, rgba(0, 217, 255, 0.05), transparent);
+  animation: scan 10s linear infinite;
+  pointer-events: none;
+  z-index: 1;
 }
